@@ -7,10 +7,11 @@
     '#roof-types .section-heading', '.material-bottom',
     '.brand-product-visual', '.brand-product-copy',
     '#how-it-works .section-heading', '.process-note',
-    '#questions h2', '.assessment-copy', '.assessment-form'
+    '#questions h2', '.assessment-copy', '.assessment-form',
+    '#divisions .section-heading', '#energy-services .section-heading', '#energy-how .section-heading', '.roof-first-card'
   ];
   // Groups whose children fade in one after another
-  const groups = ['.feature-grid', '.material-grid', '.steps', '.faqs', '.assessment-points'];
+  const groups = ['.division-grid', '.service-grid', '.feature-grid', '.material-grid', '.steps', '.faqs', '.assessment-points'];
   const targets = [];
   singles.forEach(sel => document.querySelectorAll(sel).forEach(el => targets.push(el)));
   groups.forEach(sel => document.querySelectorAll(sel).forEach(group => {

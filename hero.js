@@ -37,6 +37,7 @@
     const beads = document.createElement('div'); beads.className = 'sh-beads'; beads.setAttribute('aria-hidden', 'true');
     // Positions sit on the lower (roof) part of the photo, on the right where it isn't faded out
     const spots = [[62,72,9],[70,80,6],[78,68,11],[84,84,7],[88,74,5],[73,90,8],[93,88,10],[66,86,5],[81,93,6],[90,63,7],[58,90,6],[96,76,5]];
+    if (hero.hasAttribute('data-no-beads')) spots.length = 0;
     spots.forEach(([x, y, s], i) => {
       const b = document.createElement('span'); b.className = 'sh-bead';
       b.style.left = `${x}%`; b.style.top = `${y}%`; b.style.width = b.style.height = `${s + 2}px`;

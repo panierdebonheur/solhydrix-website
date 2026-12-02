@@ -1,4 +1,10 @@
 (() => {
+  // Service links/URL (?service=...) preselect the service on the form
+  const select = document.querySelector('#service-select');
+  const pick = v => { if (select && [...select.options].some(o => o.text === v)) select.value = v; };
+  const q = new URLSearchParams(location.search).get('service');
+  if (q) pick(q);
+  document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => pick(a.dataset.service)));
   const form = document.querySelector('#assessment-form');
   if (!form) return;
   const status = form.querySelector('.form-response');
