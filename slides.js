@@ -49,12 +49,12 @@
     if (copy && div !== shownDiv) { shownDiv = div; copy.classList.add('is-swapping'); setTimeout(() => { setText(text[div]); copy.classList.remove('is-swapping'); }, 350); }
   };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(i + 1), 6500); };
+  const start = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(i + 1), 4500); };
   dots.forEach(d => d.addEventListener('click', () => { show(Number(d.dataset.go)); start(); }));
   // Pause while someone is reading/hovering the hero text or the tab is hidden
   copy?.addEventListener('mouseenter', () => clearInterval(timer));
   copy?.addEventListener('mouseleave', start);
   document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : start());
-  // Start the rotation after the intro animation finishes
-  setTimeout(start, 2500);
+  // First switch to solar ~3s after landing (right after the headline intro), then every 4.5s
+  if (!reduce) setTimeout(() => { show(i + 1); start(); }, 3000);
 })();
