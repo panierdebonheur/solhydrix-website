@@ -38,14 +38,15 @@
     if (parts.link) { parts.link.firstChild.textContent = t.link + ' '; parts.link.href = t.linkHref; const ar = parts.link.querySelector('span'); if (ar) ar.textContent = t.arrow; }
     if (parts.note) parts.note.textContent = t.note;
   };
-  let i = 0, timer;
+  let i = 0, timer, shownDiv = 0;
   const show = n => {
     i = (n + slides.length) % slides.length;
     slides.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
     dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
     scene.dataset.slide = String(i);
     if (label) label.textContent = slides[i].dataset.label || '';
-    if (copy) { copy.classList.add('is-swapping'); setTimeout(() => { setText(text[i]); copy.classList.remove('is-swapping'); }, 350); }
+    const div = Number(slides[i].dataset.division || 0);
+    if (copy && div !== shownDiv) { shownDiv = div; copy.classList.add('is-swapping'); setTimeout(() => { setText(text[div]); copy.classList.remove('is-swapping'); }, 350); }
   };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const start = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(i + 1), 6500); };
