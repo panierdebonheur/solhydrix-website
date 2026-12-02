@@ -47,3 +47,24 @@
 .energy-points{grid-template-columns:1fr 1fr!important}
 @media (max-width:560px){.energy-points{grid-template-columns:1fr!important}}
 .division-card:after{background:linear-gradient(180deg,rgba(6,41,83,.05) 15%,rgba(6,41,83,.55) 55%,rgba(6,41,83,.92) 100%)}
+
+/* Home hero slideshow: roof coating photo <-> solar */
+.hero-slides .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.hero-slides .hero-slide.is-active{opacity:1}
+.hero-slides .hero-slide picture,.hero-slides .hero-slide img{width:100%;height:100%}
+.hero-slides .hero-slide img{object-fit:cover}
+.hero-slides .hero-slide-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-slides[data-slide="1"] .sh-beads{opacity:0;transition:opacity .6s}
+.hero-slides .sh-beads{transition:opacity .6s}
+.slide-switch{position:absolute;right:28px;bottom:26px;display:flex;justify-content:flex-end;align-items:center;gap:10px;z-index:3;pointer-events:none}
+.slide-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#062953;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);padding:8px 12px;border-radius:999px;margin-right:4px}
+.slide-dot{pointer-events:auto;width:12px;height:12px;border-radius:50%;border:2px solid #0072bb;background:rgba(255,255,255,.85);padding:0;cursor:pointer;transition:background .3s,transform .3s}
+.slide-dot.is-active{background:#0072bb;transform:scale(1.15)}
+.slide-dot:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}
+.hero-premium{position:relative}
+@media (max-width:900px){.slide-switch{right:14px;bottom:14px}.slide-label{font-size:10px;padding:6px 10px}}
+@media (prefers-reduced-motion:reduce){.hero-slides .hero-slide{transition:none}}
+
+/* Hero copy cross-fade when the slide changes */
+.hero-premium-copy .swap{transition:opacity .35s ease,transform .35s ease}
+.hero-premium-copy.is-swapping .swap{opacity:0;transform:translateY(8px)}
